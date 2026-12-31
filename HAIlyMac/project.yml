@@ -1,0 +1,50 @@
+name: HAIlyMac
+options:
+  bundleIdPrefix: com.ubion.haily
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  HangulKeyboardCore:
+    path: ../Packages/HangulKeyboardCore
+  HAIlyMacCore:
+    path: ../Packages/HAIlyMacCore
+
+targets:
+  HAIly:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: HAIly
+        excludes:
+          - Resources/Info.plist
+    dependencies:
+      - package: HangulKeyboardCore
+      - package: HAIlyMacCore
+    settings:
+      base:
+        PRODUCT_NAME: HAIly
+        PRODUCT_BUNDLE_IDENTIFIER: com.ubion.haily.mac
+        INFOPLIST_FILE: HAIly/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.3"
+        CURRENT_PROJECT_VERSION: "3"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+schemes:
+  HAIly:
+    build:
+      targets:
+        HAIly: all
+    run:
+      config: Debug
+    archive:
+      config: Release

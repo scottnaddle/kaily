@@ -1,0 +1,17 @@
+name = "ko-autocorrect-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "QUOTA_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+ANTHROPIC_MODEL = "claude-haiku-5-5"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+DAILY_LIMIT = "150"
+MONTHLY_LIMIT = "3000"
+MAX_INPUT_CHARS = "600"
+APP_ATTEST_ENFORCE = "false"
+APPLE_BUNDLE_ID = "com.moodlelab.koautocorrectkeyboard"
+APPLE_ALLOW_UNVERIFIED_DEV_JWS = "false"

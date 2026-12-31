@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="chrome_spring_scale_x" type="id" />
+    <item name="chrome_spring_scale_y" type="id" />
+    <item name="chrome_spring_alpha" type="id" />
+    <item name="chrome_spring_translation_x" type="id" />
+    <item name="chrome_spring_translation_y" type="id" />
+    <item name="chrome_spring_rotation" type="id" />
+    <item name="accessibility_action_ai_editor" type="id" />
+    <item name="companion_root" type="id" />
+    <item name="companion_tabs" type="id" />
+    <item name="companion_tab_setup" type="id" />
+    <item name="companion_tab_settings" type="id" />
+    <item name="companion_tab_playground" type="id" />
+    <item name="playground_input" type="id" />
+    <item name="playground_clear" type="id" />
+    <item name="playground_samples" type="id" />
+    <item name="test_result" type="id" />
+    <item name="subscription_badge" type="id" />
+</resources>

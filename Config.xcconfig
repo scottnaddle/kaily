@@ -1,0 +1,9 @@
+// Defaults for Gemini, OpenAI, and Claude. Override in Secrets.xcconfig (gitignored).
+// Users can also save their own keys in the app settings or the keyboard settings panel.
+GEMINI_API_KEY =
+GEMINI_MODEL = gemini-3.5-flash-lite
+OPENAI_API_KEY =
+OPENAI_MODEL = gpt-6-luna
+ANTHROPIC_API_KEY =
+ANTHROPIC_MODEL = claude-haiku-5-5
+#include? "Secrets.xcconfig"

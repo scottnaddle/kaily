@@ -1,0 +1,36 @@
+---
+description: HAIly keyboard and companion-app UI taste. Read before changing TopBar, AI settings, AI editor, or SettingsView.
+alwaysApply: true
+---
+
+# HAIly UI taste
+
+Confirmed product rules for HAIly. Keep these when editing keyboard chrome or the companion settings screen.
+
+## TopBar
+
+- **Use one unified 3-slot TopBar: mode badge, flexible middle slot, then `✨ AI` and `⚙️`.** Portrait height is 44pt; landscape height is 36pt.
+  Why: separate status and preview rows steal key-grid space and make the keyboard feel taller than the system keyboard.
+- **Do not add a second status or preview row under the TopBar.** Status, translation progress, and `↩ 원문` share the middle slot.
+- **Keep `✨ AI` and `⚙️` pinned on the trailing edge.** Long status or error text truncates in the middle slot; it never pushes those controls off-screen or onto a second line.
+- **`자동 교정` and `번역` both apply in place at sentence end.** After a change, the middle slot shows a 1-tap `↩ 원문` undo pill.
+  Why: the user reads the result in the text field, then restores the original with one tap.
+
+## AI 설정 panel
+
+- **The in-keyboard panel title is `AI 설정`.** Sections stay compact: `자동 모드`, then `AI 엔진`, then one selected-engine card.
+- **Language chips appear only in `번역` mode.** Hide them for `자동 교정` and `끔`.
+- **Configured providers show a green dot on the engine chip.**
+- **The selected-engine key card stays one row.** `붙여넣기` and `삭제` keep their intrinsic width and never wrap or stack. Long masked keys and `간편구독 · 체험 D-6 · 12/50` truncate or scale inside the remaining space.
+
+## Motion
+
+- **Chrome motion uses interruptible Apple springs:** `.snappy(duration: 0.24, extraBounce: 0)` or `.interactiveSpring`. No sluggish `easeInOut` for mode badges, undo pills, or panel open/close.
+- **Pressable chrome uses a subtle press state** (about `scale(0.97)` plus a short opacity dip) on the mode pill, `✨ AI`, `⚙️`, `↩ 원문`, and panel chips.
+- **Honor `@Environment(\.accessibilityReduceMotion)`.** Reduce Motion keeps opacity/color feedback and drops movement, scale, and looping pulse.
+- **No gratuitous animation.** Typing, key presses, and 100+/day keyboard actions stay instant. Occasional surfaces (settings panel, AI editor, undo pill) may animate.
+
+## Break-UI
+
+- **Layouts must survive iPhone SE width (375pt), landscape 36pt TopBar, long status/error strings, and Dynamic Type.** Buttons stay on one line; the TopBar does not grow a second row.
+- **Companion `설정` keeps `간편구독` easy to find after engine selection.** Refreshing usage or expanding `수동 토큰 입력` must not jump surrounding labels; busy actions keep a stable title and reserve space for the progress indicator.

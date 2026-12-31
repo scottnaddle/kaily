@@ -1,0 +1,15 @@
+{
+  "originHash" : "73ffe4a49a0f5e8f8a7025742ea2e3f1a3d6113ce12ec5717586b65bd949a3e5",
+  "pins" : [
+    {
+      "identity" : "libhangul-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Meapri/libhangul-swift",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e08bba2fee798eeca73d943f57fb6a2a36233d86"
+      }
+    }
+  ],
+  "version" : 3
+}

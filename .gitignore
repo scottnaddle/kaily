@@ -1,0 +1,108 @@
+# ===== macOS / editors =====
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+.idea/
+*.iml
+.tmp-*
+
+# ===== Swift / Xcode =====
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+# XcodeGen generates projects from project.yml
+*.xcodeproj/
+*.xcworkspace/
+build/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.hmap
+timeline.xctimeline
+
+# Local secrets for Xcode builds (copy from Secrets.xcconfig.example)
+Secrets.xcconfig
+*.local.xcconfig
+
+# ===== HAILY macOS =====
+HAIlyMac/build/
+HAIlyMac/*.xcodeproj
+
+# ===== Android =====
+apk/
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+.gradle/
+.kotlin/
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+android/app/release/
+android/app/debug/
+google-services.json
+
+# Android signing
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.signing.properties
+
+# ===== Backend (Cloudflare Workers / Node) =====
+backend/node_modules/
+backend/.wrangler/
+backend/.dev.vars
+backend/dist/
+node_modules/
+.wrangler/
+dist/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# ===== Secrets, keys, certificates, provisioning =====
+.env
+.env*
+.dev.vars
+.dev.vars*
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+*.csr
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+GoogleService-Info.plist
+credentials.json
+service-account*.json
+*.secret
+secrets/
+
+# ===== Keep example/template files =====
+!Secrets.xcconfig.example
+!*.example
+!.env.example
+!.dev.vars.example

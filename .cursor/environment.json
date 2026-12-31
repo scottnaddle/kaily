@@ -1,0 +1,7 @@
+{
+  "platform": "macos",
+  "macos": {
+    "xcode": "27"
+  },
+  "baseInstall": "cd /tmp\nbrew install xcodegen"
+}

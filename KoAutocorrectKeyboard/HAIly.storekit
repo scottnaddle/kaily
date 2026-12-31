@@ -1,0 +1,132 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "1234567890",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "ko_KR",
+    "_storefront" : "KOR",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Transaction Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "HAILY Pro 월간 및 연간 구독",
+          "displayName" : "HAILY Pro",
+          "locale" : "ko_KR"
+        },
+        {
+          "description" : "HAILY Pro monthly and yearly subscriptions",
+          "displayName" : "HAILY Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "HAILY Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "1.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "HAILY Pro 월간 구독",
+              "displayName" : "HAILY Pro 월간",
+              "locale" : "ko_KR"
+            },
+            {
+              "description" : "HAILY Pro monthly subscription",
+              "displayName" : "HAILY Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.moodlelab.koautocorrectkeyboard.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "HAILY Pro Monthly",
+          "subscriptionGroupID" : "6740000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "14.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000003",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "HAILY Pro 연간 구독",
+              "displayName" : "HAILY Pro 연간",
+              "locale" : "ko_KR"
+            },
+            {
+              "description" : "HAILY Pro yearly subscription",
+              "displayName" : "HAILY Pro Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.moodlelab.koautocorrectkeyboard.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "HAILY Pro Yearly",
+          "subscriptionGroupID" : "6740000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
