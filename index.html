@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAILY: 한국어를 먼저 생각한 AI 키보드</title>
+<meta name="description" content="문장을 끝내면 오타, 띄어쓰기, 맞춤법을 문맥에 맞게 고쳐 주는 무료 오픈소스 AI 키보드. iPhone, Android, Mac.">
+<link rel="canonical" href="https://scottnaddle.github.io/haily/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scottnaddle.github.io/haily/">
+<meta property="og:title" content="HAILY: 한국어를 먼저 생각한 AI 키보드">
+<meta property="og:description" content="문장을 끝내면 오타, 띄어쓰기, 맞춤법을 문맥에 맞게 고쳐 주는 무료 오픈소스 AI 키보드. iPhone, Android, Mac.">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0b3aa8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --deep:#0b3aa8; --deeper:#082c82; --blue:#1f6bef; --strong:#1558cf; --pale:#dfe9ff;
+  --ink:#0b1d3f; --soft:#4d5c79; --line:#d3dcec; --ground:#f4f7fc; --white:#fff;
+  --red:#ff6b5e; --green:#178a4c;
+  --sans:"Noto Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Gowun Batang","Noto Serif KR",serif;
+  --edge:max(24px,calc((100vw - 1180px)/2));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.7 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,pre,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--strong);text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:50;background:#fff;padding:10px 16px;border-radius:12px}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:14px var(--edge);display:flex;align-items:center;gap:24px}
+.name{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+.name svg{width:34px;height:34px;border-radius:9px;background:var(--blue);display:block}
+.top nav{margin-left:auto;display:flex;gap:26px}
+.top nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.top nav a:hover{text-decoration:underline}
+.top .get{background:#fff;color:var(--deep);font-weight:700;font-size:15px;text-decoration:none;padding:8px 16px;border-radius:12px;white-space:nowrap}
+
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;color:#fff;margin-top:-1px;background:linear-gradient(to top,var(--ground) 390px,var(--deep) 390px);padding:89px var(--edge) 60px}
+.hero+.sec{padding-top:64px}
+.mini{display:none}
+.nb{white-space:nowrap}
+.giant{position:absolute;top:-30px;right:calc(var(--edge) - 110px);width:600px;height:600px;pointer-events:none}
+.giant .h{fill:var(--blue)} .giant .s{fill:#fff}
+.hero>*:not(.giant){position:relative}
+h1{font-size:clamp(50px,8vw,102px);font-weight:900;line-height:1.16;letter-spacing:-.045em}
+.lead{max-width:600px;margin-top:30px;font-size:clamp(18px,1.7vw,21px);line-height:1.65;color:#e3ebff}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+.btn{display:inline-block;background:#fff;color:var(--deep);font-weight:700;text-decoration:none;padding:13px 24px;border-radius:14px}
+.btn:hover{background:var(--pale)}
+.cta .more{color:#fff;font-weight:500}
+.fact{margin-top:22px;font-size:15px;color:#c9d8ff}
+
+/* 시연 */
+.stage{margin-top:72px;background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 30px 70px -20px #0b2a7455;overflow:hidden}
+.tabs{display:flex;background:#e8eefa;padding:10px 10px 0;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 22px;border-radius:14px 14px 0 0;font-size:16px;font-weight:700;color:var(--soft);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs [aria-selected=true]{background:#fff;color:var(--strong)}
+.pane{display:grid;grid-template-columns:1fr 410px;gap:48px;padding:0 72px 48px;min-height:606px}
+.pane[hidden]{display:none}
+.say{align-self:center;padding-top:40px}
+.say h2{font:700 clamp(28px,3.3vw,42px)/1.4 var(--serif)}
+.say p{margin-top:18px;color:var(--soft);max-width:440px}
+.again{margin-top:26px;border:1px solid #a9b9d8;background:#fff;border-radius:12px;padding:9px 18px;font-weight:700;font-size:15px}
+.again:hover{border-color:var(--strong);color:var(--strong)}
+
+.phone{background:#10182b;border-radius:0 0 46px 46px;padding:0 11px 11px;align-self:start}
+.face{background:#fff;border-radius:0 0 36px 36px;overflow:hidden;display:flex;flex-direction:column;height:546px}
+.chat{flex:1;padding:26px 18px 0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.heard{align-self:flex-start;background:#e9edf5;border-radius:20px;padding:9px 16px;font-size:16px;font-weight:500}
+.field{border:2px solid #c9d6ee;border-radius:20px;padding:12px 16px;min-height:80px;margin-bottom:14px;font-size:20px;line-height:1.45;font-weight:500}
+.caret::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+mark{background:none;color:var(--strong);font-weight:900}
+.board{background:#d1d3d9;padding:8px 5px 14px}
+.bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px;margin-bottom:9px;font-size:14px;font-weight:700}
+.badge{border-radius:17px;padding:3px 13px;color:#0f6b39;background:#c3dccd}
+.badge.b{color:#1149ab;background:#bdcdea}
+.status{color:#4a5160;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.undo{border:0;background:#b9cdf6;color:#1149ab;border-radius:17px;padding:3px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.undo:hover{background:#a5bff3}
+.undo[hidden]{display:none}
+.ai{margin-left:auto;border-radius:17px;padding:3px 13px;background:#c0cdea;color:#1149ab}
+.ai.on{background:var(--strong);color:#fff}
+.row{display:flex;gap:5px;margin-bottom:8px;padding:0 1px}
+.row:nth-of-type(2){padding:0 18px}
+.row:last-child{margin-bottom:0}
+.key{flex:1 1 0;min-width:0;height:42px;display:grid;place-items:center;background:#fff;border-radius:7px;box-shadow:0 1.5px 0 #898a8d;font-size:19px;color:#111}
+.key.f{background:#abb0ba;font-size:14px;flex-grow:1.5}
+.key.space{flex-grow:5;font-size:14px}
+.key.hit{background:#8fb5f8}
+
+.macpane{display:block;padding:56px 72px 56px}
+.macpane .say{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:end}
+.macpane .say p{margin:0}
+.win{margin-top:38px;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -18px #0b2a7440;overflow:hidden}
+.dots{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dots i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.memo{padding:36px 38px 42px;font-size:clamp(22px,3.1vw,38px);line-height:1.45;font-weight:500;min-height:236px}
+.combo{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:32px}
+.combo button{border:0;background:none;padding:4px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;border-radius:14px}
+.combo kbd{margin:0}
+.combo span{margin-left:6px}
+kbd{display:inline-block;font:700 15px/1 var(--sans);background:#fff;border:1px solid #b9c7e2;border-bottom-width:4px;border-radius:10px;padding:12px 14px;white-space:nowrap}
+.combo button:hover kbd{border-color:var(--strong)}
+.combo .down kbd{background:var(--pale);border-bottom-width:1px;transform:translateY(3px)}
+.note{padding:20px 0 0;color:var(--soft);font-size:15px;text-align:center}
+
+/* 본문 */
+.sec{padding:120px var(--edge) 0}
+.head{display:grid;grid-template-columns:5fr 6fr;gap:16px 56px;align-items:end}
+.sec h2{font:700 clamp(32px,3.6vw,46px)/1.35 var(--serif)}
+.head p{font-size:clamp(17px,1.5vw,19px);color:var(--soft)}
+
+.pairs{margin-top:52px;width:100%;border-collapse:collapse;text-align:left}
+.pairs th,.pairs td{padding:26px 24px 26px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.pairs thead th{padding:0 0 12px;font-size:15px;font-weight:500;color:var(--soft);border-bottom:2px solid var(--ink)}
+.pairs tbody th{width:16%;font-size:17px;font-weight:700}
+.pairs td{font-size:clamp(20px,2.4vw,30px);line-height:1.45;font-weight:500;width:42%}
+.wrong{text-decoration:underline wavy #e0382c 2px;text-underline-offset:8px;text-decoration-skip-ink:none}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.cols li{padding:4px 24px 0;border-left:1px solid var(--line)}
+.cols li:first-child{padding-left:0;border:0}
+h3{font-size:20px;font-weight:700;line-height:1.45}
+.cols p{margin-top:8px;color:var(--soft);font-size:16px}
+
+.swap{margin-top:52px;background:var(--deep);color:#fff;border-radius:24px;padding:56px 64px 60px}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs button{border:1px solid #8fabef;background:none;border-radius:12px;padding:8px 18px;font-weight:500;font-size:16px}
+.langs button:hover{background:#1c4cbd}
+.langs [aria-pressed=true],.langs [aria-pressed=true]:hover{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}
+.swap .from{margin-top:40px;font-size:20px;color:#d3e0ff}
+.swap .to{margin-top:8px;font-size:clamp(28px,4.6vw,56px);font-weight:700;line-height:1.35;min-height:2.7em;text-wrap:balance}
+.swap small{display:block;margin-top:20px;font-size:15px;color:#d3e0ff}
+
+.keys{margin-top:48px;border-top:2px solid var(--ink)}
+.keys div{display:grid;grid-template-columns:5fr 6fr;gap:8px 56px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.keys dt{display:flex;align-items:center;gap:12px;font-weight:500}
+.keys dd{font-size:18px}
+
+.provs{margin-top:48px;border-top:2px solid var(--ink)}
+.provs li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.provs b{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.35}
+.after{margin-top:22px;color:var(--soft);max-width:720px}
+
+.where{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border-radius:24px;overflow:hidden}
+.where>div{padding:44px 48px 48px;background:#fff}
+.where>div+div{background:var(--pale)}
+.where ul{margin-top:18px;display:grid;gap:14px}
+.where h3{font-size:24px}
+
+.setup{margin-top:48px;border-top:2px solid var(--ink)}
+.setup>li{display:grid;grid-template-columns:3fr 8fr;gap:20px 56px;padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.setup>li>*{min-width:0}
+.setup h3{font-size:28px;font-weight:900}
+.setup .need{color:var(--soft);font-size:15px;margin-top:6px}
+pre{background:var(--ink);color:#e8efff;border-radius:14px;padding:18px 22px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.setup ol{margin-top:20px;list-style:decimal;padding-left:22px;display:grid;gap:6px}
+
+.end{margin-top:120px;background:var(--deep);color:#fff;padding:88px var(--edge) 48px}
+.end h2{font-size:clamp(36px,5.6vw,68px);font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.end p{margin:20px 0 32px;color:#e3ebff;max-width:560px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:88px;padding-top:24px;border-top:1px solid #4b72cc;font-size:15px}
+.foot a{color:#fff}.foot span{margin-right:auto;color:#d3e0ff}
+
+@media (max-width:980px){
+  .top nav{display:none}.top .get{margin-left:auto}
+  .giant{width:360px;height:360px;right:-90px;top:10px}
+  .lead{max-width:min(500px,56vw)}
+  .pane{grid-template-columns:1fr;padding:0 32px 40px;gap:36px;justify-items:center}
+  .pane .phone{order:-1;width:100%;max-width:410px}
+  .pane .say{padding:0;justify-self:start}
+  .macpane{padding:40px 32px}.macpane .say{grid-template-columns:1fr}
+  .head{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr 1fr;row-gap:36px}
+  .cols li:nth-child(odd){padding-left:0;border:0}
+}
+@media (max-width:640px){
+  .hero{padding-top:56px}.stage{margin-top:52px;border-radius:20px}
+  .giant{display:none}.lead{max-width:none}
+  .cta{position:relative;flex-direction:column;align-items:flex-start}
+  .mini{display:block;position:absolute;width:150px;height:150px;right:-38px;top:-24px}
+  .mini .h{fill:var(--blue)}.mini .s{fill:#fff}
+  .tabs button{padding:11px 14px;font-size:15px}
+  .pane{padding:0 14px 32px}.pane .say{padding:0 8px}
+  .macpane{padding:32px 20px}.memo{padding:24px 20px 28px;min-height:150px}
+  .combo kbd{padding:10px 9px;font-size:13px}.combo span{margin-left:2px}
+  .sec{padding-top:88px}
+  .pairs thead{display:none}
+  .pairs,.pairs tbody,.pairs tr,.pairs th,.pairs td{display:block}
+  .pairs tbody{border-top:2px solid var(--ink)}
+  .pairs tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .pairs tbody th,.pairs td{width:auto;padding:0;border:0}
+  .pairs td{margin-top:6px}
+  .cols{grid-template-columns:1fr;row-gap:26px}.cols li{padding:0;border:0}
+  .swap{padding:32px 24px 36px;border-radius:20px}
+  .keys div,.setup>li{grid-template-columns:1fr}
+  .where{grid-template-columns:1fr}.where>div{padding:30px 24px 34px}
+  .provs li{flex-direction:column;gap:2px}
+  .end{margin-top:88px;padding-top:64px}
+  .foot span{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="h" viewBox="0 0 1024 1024"><path d="M163 163H312Q331 163 331 182V448H688Q700 448 704 460L734 582Q738 597 748 597H779V872Q779 891 760 891H619Q600 891 600 872V605H331V872Q331 891 312 891H163Q144 891 144 872V182Q144 163 163 163Z"/></symbol>
+  <symbol id="s" viewBox="0 0 1024 1024"><path d="M755 78C768 230 800 315 996 328C800 345 775 420 757 566C740 420 700 345 517 328C700 315 745 230 755 78Z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="name" href="#top"><svg aria-hidden="true" fill="#fff"><use href="#h"/><use href="#s"/></svg>HAILY</a>
+  <nav aria-label="페이지 안내">
+    <a href="#fix">교정</a><a href="#translate">번역</a><a href="#keyboard">키보드</a><a href="#cost">비용</a><a href="#privacy">개인정보</a><a href="#start">설치</a>
+  </nav>
+  <a class="get" href="https://github.com/scottnaddle/haily" target="_blank" rel="noopener">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <svg class="giant" aria-hidden="true"><use class="h" href="#h"/><use class="s" href="#s"/></svg>
+  <h1>문장을 끝내면,<br>오타도 끝.</h1>
+  <p class="lead">HAILY는 한국어를 먼저 생각한 AI 키보드입니다. 마침표를 찍으면 오타, 띄어쓰기, 맞춤법을 문맥에 맞게 고치고, 번역 모드에서는 방금 쓴 문장을 다른 언어로 바꿉니다.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/scottnaddle/haily" target="_blank" rel="noopener">GitHub에서 소스 받기</a>
+    <a class="more" href="#start">설치 방법 보기</a>
+    <svg class="mini" aria-hidden="true"><use class="h" href="#h"/><use class="s" href="#s"/></svg>
+  </div>
+  <p class="fact">iPhone, Android, Mac에서 쓰는 무료 오픈소스</p>
+
+  <div class="stage" id="stage">
+    <div class="tabs" role="tablist" aria-label="시연 고르기">
+      <button role="tab" id="t-fix" aria-controls="p-phone" aria-selected="true">자동 교정</button>
+      <button role="tab" id="t-say" aria-controls="p-phone" aria-selected="false" tabindex="-1">자동 번역</button>
+      <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Mac에서</button>
+    </div>
+    <div class="pane" id="p-phone" role="tabpanel" aria-labelledby="t-fix">
+      <div class="say">
+        <h2 id="sayTitle">다 쓰고 나면<br>고쳐져 있습니다</h2>
+        <p id="sayText">문장 끝에 마침표나 물음표, 느낌표, 엔터를 넣으면 잠시 뒤 교정합니다. 원래 문장이 나았다면 키보드 위의 <span class="nb">‘↩ 원문’</span>을 눌러 보세요.</p>
+        <button class="again" type="button">다시 보기</button>
+      </div>
+      <div class="phone"><div class="face">
+        <div class="chat">
+          <p class="heard" id="heard">내일 회의에 참석하시죠?</p>
+          <div class="field" id="field">회의가 <mark>몇 시인지</mark> 알려주세<mark>요</mark>.</div>
+        </div>
+        <div class="board">
+          <div class="bar"><span class="badge" id="badge">교정</span><button class="undo" id="undo" type="button">↩ 원문</button><span class="status" id="status"></span><span class="ai" id="ai" aria-hidden="true">✦ AI</span></div>
+          <div id="grid" aria-hidden="true"></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="pane macpane" id="p-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
+      <div class="say">
+        <h2>쓰던 앱을 떠나지 않고</h2>
+        <p>메뉴 막대에서 조용히 기다리다가, 단축키를 누르면 지금 쓰고 있는 입력칸의 문장을 그 자리에서 고칩니다.</p>
+      </div>
+      <div class="win"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><p class="memo" id="memo"></p></div>
+      <div class="combo">
+        <button type="button" id="macFix"><kbd>control</kbd><kbd>option</kbd><kbd>space</kbd><span>교정</span></button>
+        <button type="button" id="macUndo"><kbd>control</kbd><kbd>option</kbd><kbd>Z</kbd><span>되돌리기</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="note">앱 화면을 보고 다시 그린 시연입니다. 문장과 결과는 예시입니다.</p>
+</section>
+
+<section class="sec" id="fix">
+  <div class="head">
+    <h2>한국어는 문맥을<br>봐야 고칠 수 있습니다</h2>
+    <p>HAILY는 단어 하나가 아니라 쓰고 있는 문단을 읽습니다. 그래서 <span class="nb">‘됬’</span>과 <span class="nb">‘됐’</span>, <span class="nb">‘몇시 인지’</span>와 <span class="nb">‘몇 시인지’</span>처럼 앞뒤를 봐야 아는 것까지 고칩니다.</p>
+  </div>
+  <table class="pairs">
+    <thead><tr><th scope="col">고치는 것</th><th scope="col">쓴 문장</th><th scope="col">고친 문장</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">맞춤법</th><td>아직 <span class="wrong">않됬으면</span> 말해줘.</td><td>아직 <mark>안 됐으면</mark> 말해줘.</td></tr>
+      <tr><th scope="row">띄어쓰기</th><td>회의가 <span class="wrong">몇시 인지</span> 궁금해요.</td><td>회의가 <mark>몇 시인지</mark> 궁금해요.</td></tr>
+      <tr><th scope="row">오타</th><td>도착하면 <span class="wrong">알려주세여</span>.</td><td>도착하면 <mark>알려주세요</mark>.</td></tr>
+    </tbody>
+  </table>
+  <ul class="cols">
+    <li><h3>쓰는 흐름을 지킵니다</h3><p>교정하는 사이에 문장이 바뀌면 결과를 넣지 않습니다.</p></li>
+    <li><h3>한 번에 되돌립니다</h3><p>고친 결과가 마음에 들지 않으면 한 번 눌러 원래 문장으로 돌아갑니다.</p></li>
+    <li><h3>직접 맡길 수도 있습니다</h3><p>자동 교정을 끄고, 필요할 때만 키보드 위의 AI 버튼을 눌러도 됩니다.</p></li>
+    <li><h3>말투도 바꿉니다</h3><p>AI 버튼을 길게 누르면 편집기가 열립니다. 비즈니스, 친근하게, 정중하게 같은 문체를 고릅니다.</p></li>
+  </ul>
+</section>
+
+<section class="sec" id="translate">
+  <div class="head">
+    <h2>한국어로 쓰고,<br>상대의 언어로 보냅니다</h2>
+    <p>번역 앱을 오가며 복사하고 붙여 넣을 필요가 없습니다. 번역 모드를 켜고 평소처럼 쓰면, 문장이 끝날 때 그 자리에서 바뀝니다.</p>
+  </div>
+  <div class="swap">
+    <div class="langs" role="group" aria-label="번역할 언어">
+      <button type="button" data-l="en" aria-pressed="true">영어</button><button type="button" data-l="ja" aria-pressed="false">일본어</button><button type="button" data-l="zh-CN" aria-pressed="false">중국어</button><button type="button" data-l="es" aria-pressed="false">스페인어</button>
+    </div>
+    <p class="from">회의를 30분만 미뤄도 될까요?</p>
+    <p class="to" id="to" lang="en" aria-live="polite">Could we push the meeting back by 30 minutes?</p>
+    <small>번역 결과는 예시입니다. Mac 앱에서는 영어, 일본어, 중국어를 고를 수 있습니다.</small>
+  </div>
+</section>
+
+<section class="sec" id="keyboard">
+  <div class="head">
+    <h2>AI가 없어도<br>손에 익는 키보드</h2>
+    <p>두벌식 자판에 쌍자음과 복합모음, 겹받침 조합을 갖췄습니다. 교정을 쓰지 않을 때도 매일 쓰는 키보드가 되도록 만들었습니다.</p>
+  </div>
+  <dl class="keys">
+    <div><dt><kbd>스페이스</kbd>두 번 누르기</dt><dd>마침표와 띄어쓰기를 함께 넣습니다</dd></div>
+    <div><dt><kbd>스페이스</kbd>길게 누르기</dt><dd>커서를 원하는 곳으로 옮깁니다</dd></div>
+    <div><dt><kbd>⌫</kbd>길게 누르기</dt><dd>빠르게 지웁니다</dd></div>
+    <div><dt><kbd>한/영</kbd>영문으로 바꾸기</dt><dd>문장 첫 글자를 자동으로 대문자로 씁니다</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="cost">
+  <div class="head">
+    <h2>앱은 무료,<br>AI는 내 API 키로</h2>
+    <p>세 회사 가운데 하나를 골라 내 API 키를 넣으면 됩니다. HAILY에 내는 돈은 없고, AI를 쓴 만큼의 요금만 그 회사가 내 계정에 청구합니다.</p>
+  </div>
+  <ul class="provs">
+    <li><b>Gemini</b><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google에서 키 발급</a></li>
+    <li><b>OpenAI</b><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI에서 키 발급</a></li>
+    <li><b>Claude</b><a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic에서 키 발급</a></li>
+  </ul>
+  <p class="after">iOS 26 이상을 쓰는 Apple Intelligence 지원 iPhone에서는 기기 안에서 교정할 수도 있습니다.</p>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="head">
+    <h2>무엇이 남고<br>무엇이 나가는지</h2>
+    <p>키보드는 내가 쓰는 모든 글을 만나는 도구입니다. 그래서 어떤 내용이 기기 밖으로 나가는지 먼저 알려 드립니다.</p>
+  </div>
+  <div class="where">
+    <div><h3>내 기기에만 남습니다</h3><ul>
+      <li>API 키는 iPhone과 Mac에서는 키체인에, Android에서는 Keystore로 암호화해 저장합니다.</li>
+      <li>자동 번역과 Mac 앱은 비밀번호 입력칸을 건너뜁니다.</li>
+    </ul></div>
+    <div><h3>고른 AI 회사로 나갑니다</h3><ul>
+      <li>교정하거나 번역할 문장이 전송됩니다. 자동 교정을 켜 두면 문장을 끝낼 때마다 보냅니다.</li>
+      <li>개인화 기능이 기억한 최근 문장과 단어장은 교정할 때 함께 전달됩니다.</li>
+    </ul></div>
+  </div>
+  <p class="after">보낸 문장은 각 회사의 약관에 따라 처리됩니다. 자세한 내용은 <a href="https://ko-autocorrect-proxy.scottnaddle.workers.dev/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 있습니다.</p>
+</section>
+
+<section class="sec" id="start">
+  <div class="head">
+    <h2>쓰는 기기에<br>설치하기</h2>
+    <p>지금은 GitHub의 소스를 직접 빌드해 설치합니다. 먼저 저장소를 내려받고, 기기에 맞는 순서를 따라 하세요.</p>
+  </div>
+  <pre style="margin-top:40px" tabindex="0" aria-label="저장소 내려받기 명령"><code>git clone https://github.com/scottnaddle/haily.git
+cd haily</code></pre>
+  <ul class="setup" style="margin-top:40px">
+    <li>
+      <div><h3>iPhone</h3><p class="need">iOS 17 이상<br>Xcode 16 이상, XcodeGen</p></div>
+      <div><pre tabindex="0" aria-label="iPhone 빌드 명령"><code>xcodegen generate
+open KoAutocorrectKeyboard.xcodeproj</code></pre>
+      <ol><li>project.yml의 번들 ID, App Group, 팀을 내 계정 값으로 바꾸고 iPhone에 실행합니다.</li><li>설정의 일반, 키보드에서 HAILY를 추가하고 <span class="nb">‘전체 접근 허용’</span>을 켭니다.</li><li>HAILY 앱에서 AI 제공자를 고르고 API 키를 저장합니다.</li></ol></div>
+    </li>
+    <li>
+      <div><h3>Android</h3><p class="need">Android 8.0 이상<br>JDK 17 이상, Android SDK 35</p></div>
+      <div><pre tabindex="0" aria-label="Android 빌드 명령"><code>cd android
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
+      <ol><li>앱의 <span class="nb">‘설정 안내’</span> 탭에서 HAILY 키보드를 켜고 선택합니다.</li><li><span class="nb">‘AI 설정’</span> 탭에서 API 키를 저장하고 <span class="nb">‘연결 테스트’</span>로 확인합니다.</li></ol></div>
+    </li>
+    <li>
+      <div><h3>Mac</h3><p class="need">macOS 14 이상<br>Xcode, XcodeGen</p></div>
+      <div><pre tabindex="0" aria-label="Mac 빌드 명령"><code>cd HAIlyMac
+xcodegen generate
+open HAIlyMac.xcodeproj</code></pre>
+      <ol><li>Xcode에서 HAIly 스킴을 실행합니다.</li><li>시스템 설정의 개인정보 보호 및 보안에서 <span class="nb">‘손쉬운 사용’</span>과 <span class="nb">‘입력 모니터링’</span>을 허용합니다.</li><li>메뉴 막대의 HAIly를 열어 API 키를 넣습니다.</li></ol></div>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="end">
+  <h2>보내기 전에<br>고쳐진 문장으로.</h2>
+  <p>HAILY는 MIT 라이선스 오픈소스입니다. 불편한 점이나 바라는 점은 GitHub 이슈로 알려 주세요.</p>
+  <a class="btn" href="https://github.com/scottnaddle/haily" target="_blank" rel="noopener">GitHub에서 소스 받기</a>
+  <div class="foot">
+    <span>© 2026 Inseak Yoo</span>
+    <a href="https://github.com/scottnaddle/haily/issues" target="_blank" rel="noopener">의견 보내기</a>
+    <a href="https://ko-autocorrect-proxy.scottnaddle.workers.dev/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+    <a href="https://ko-autocorrect-proxy.scottnaddle.workers.dev/terms" target="_blank" rel="noopener">이용약관</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // 자판
+  const rows = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'];
+  const keyEl = {};
+  const mk = (row, label, cls, id) => {
+    const k = document.createElement('div');
+    k.className = 'key ' + (cls || ''); k.textContent = label; row.append(k); keyEl[id || label] = k;
+  };
+  rows.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    if (i === 2) mk(row, '⇧', 'f', 'shift');
+    [...r].forEach(c => mk(row, c));
+    if (i === 2) mk(row, '⌫', 'f');
+    $('grid').append(row);
+  });
+  const last = document.createElement('div'); last.className = 'row';
+  mk(last, '123', 'f'); mk(last, '한/영', 'f'); mk(last, '한글', 'space', ' '); mk(last, '리턴', 'f');
+  $('grid').append(last);
+
+  // 음절을 두벌식 입력 순서로 푼다
+  const L = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+  const V = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+  const T = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  const vowels = {ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'};
+  const base = {ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ',ㅒ:'ㅐ',ㅖ:'ㅔ'};
+  const syl = (l, v, t) => String.fromCharCode(0xAC00 + (l * 21 + v) * 28 + t);
+  function strokes(text) {
+    const out = []; let done = '';
+    for (const c of text) {
+      const n = c.charCodeAt(0) - 0xAC00;
+      if (n >= 0 && n < 11172) {
+        const l = Math.floor(n / 588), v = Math.floor(n % 588 / 28), t = n % 28;
+        out.push([done + L[l], L[l]]);
+        const parts = [...(vowels[V[v]] || V[v])];
+        if (parts.length > 1) out.push([done + syl(l, V.indexOf(parts[0]), 0), parts[0]]);
+        out.push([done + syl(l, v, 0), parts[parts.length - 1]]);
+        if (t) out.push([done + c, T[t]]);
+      } else if (c === '.') { out.push([done + ' ', ' ']); out.push([done + '.', ' ']); }
+      else out.push([done + c, c]);
+      done += c;
+    }
+    return out;
+  }
+  function press(k) {
+    const el = keyEl[base[k] || k]; if (!el) return;
+    el.classList.add('hit'); if (base[k]) keyEl.shift.classList.add('hit');
+    setTimeout(() => { el.classList.remove('hit'); keyEl.shift.classList.remove('hit'); }, 90);
+  }
+
+  const scenes = {
+    fix: { title: '다 쓰고 나면<br>고쳐져 있습니다', text: $('sayText').innerHTML, heard: '내일 회의에 참석하시죠?', heardLang: 'ko',
+      badge: '교정', before: '회의가 몇시 인지 알려주세여.', after: '회의가 <mark>몇 시인지</mark> 알려주세<mark>요</mark>.', lang: 'ko',
+      idle: '문장 끝에서 자동 교정', busy: '문장을 교정하고 있습니다', done: '' },
+    say: { title: '한국어로 쓰면<br>영어로 바뀝니다', text: '번역 모드에서는 문장을 끝낼 때 마지막 문장을 번역해 바로 바꿉니다. <span class="nb">‘↩ 원문’</span>을 누르면 한국어 문장으로 돌아갑니다.', heard: 'When can we talk?', heardLang: 'en',
+      badge: '영어', before: '내일 오후에 다시 연락드릴게요.', after: '<mark>I’ll get back to you tomorrow afternoon.</mark>', lang: 'en',
+      idle: '문장 끝에서 자동 번역', busy: '번역 중…', done: '번역됨' }
+  };
+  const mac = { before: '그거 됬어? 아직 않됬으면 말해줘.', after: '그거 <mark>됐</mark>어? 아직 <mark>안 됐</mark>으면 말해줘.' };
+  let now = 'fix', run = 0;
+
+  function show(html, lang) { $('field').innerHTML = html; $('field').lang = lang; }
+  function finish(s) {
+    show(s.after, s.lang); $('field').classList.remove('caret');
+    $('ai').classList.remove('on'); $('undo').hidden = false; $('status').textContent = s.done;
+  }
+  async function play() {
+    const me = ++run, stop = () => me !== run;
+    if (now === 'mac') {
+      $('memo').innerHTML = mac.before;
+      if (calm) { $('memo').innerHTML = mac.after; return; }
+      await wait(1300); if (stop()) return;
+      return macFix(me);
+    }
+    const s = scenes[now];
+    $('sayTitle').innerHTML = s.title; $('sayText').innerHTML = s.text;
+    $('heard').textContent = s.heard; $('heard').lang = s.heardLang;
+    $('badge').textContent = s.badge; $('badge').classList.toggle('b', now === 'say');
+    if (calm) return finish(s);
+    $('undo').hidden = true; $('ai').classList.remove('on'); $('status').textContent = s.idle;
+    show('', 'ko'); $('field').classList.add('caret');
+    await wait(700);
+    for (const [text, key] of strokes(s.before)) {
+      if (stop()) return;
+      $('field').textContent = text; press(key);
+      await wait(key === ' ' ? 105 : 68);
+    }
+    await wait(350); if (stop()) return;
+    $('status').textContent = s.busy; $('ai').classList.add('on');
+    await wait(1100); if (stop()) return;
+    finish(s);
+  }
+  async function tap(btn) { btn.classList.add('down'); await wait(calm ? 0 : 320); btn.classList.remove('down'); }
+  async function macFix(me = ++run) { await tap($('macFix')); if (me === run) $('memo').innerHTML = mac.after; }
+
+  $('undo').onclick = () => {
+    const s = scenes[now]; run++;
+    show(s.before, 'ko'); $('undo').hidden = true; $('status').textContent = s.idle;
+    document.querySelector('.again').focus({ preventScroll: true });
+  };
+  $('macFix').onclick = () => macFix();
+  $('macUndo').onclick = async () => { const me = ++run; await tap($('macUndo')); if (me === run) $('memo').innerHTML = mac.before; };
+  document.querySelector('.again').onclick = play;
+
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function pick(t) {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    now = t.id.slice(2);
+    $('p-phone').hidden = now === 'mac'; $('p-mac').hidden = now !== 'mac';
+    if (now !== 'mac') $('p-phone').setAttribute('aria-labelledby', t.id);
+    play();
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
+    };
+  });
+
+  const said = { en: 'Could we push the meeting back by 30 minutes?', ja: '会議を30分遅らせてもいいですか？', 'zh-CN': '会议可以推迟30分钟吗？', es: '¿Podríamos retrasar la reunión 30 minutos?' };
+  const langs = [...document.querySelectorAll('[data-l]')];
+  langs.forEach(b => b.onclick = () => {
+    langs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('to').lang = b.dataset.l; $('to').textContent = said[b.dataset.l];
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const to = document.querySelector(a.getAttribute('href')); if (!to) return;
+    e.preventDefault();
+    if (a.classList.contains('skip')) { to.tabIndex = -1; to.focus(); }
+    a.getAttribute('href') === '#top' ? scrollTo(0, 0) : to.scrollIntoView();
+  }));
+
+  // 시연이 화면에 들어올 때 한 번 시작한다
+  const eye = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { eye.disconnect(); if (!run) play(); } }, { threshold: 0.35 });
+  eye.observe($('p-phone'));
+})();
+</script>
+</body>
+</html>
