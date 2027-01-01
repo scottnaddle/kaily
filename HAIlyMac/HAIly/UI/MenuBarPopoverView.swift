@@ -47,7 +47,7 @@ struct MenuBarPopoverView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text("HAIly")
+            Text("KAILY")
                 .font(.headline)
 
             Text(badge.text)
@@ -63,7 +63,7 @@ struct MenuBarPopoverView: View {
                 .toggleStyle(.switch)
                 .controlSize(.mini)
                 .labelsHidden()
-                .accessibilityLabel("HAIly 켜기")
+                .accessibilityLabel("KAILY 켜기")
         }
     }
 

@@ -1,4 +1,4 @@
-# HAIly macOS
+# KAILY macOS
 
 ## Development build
 
@@ -47,6 +47,6 @@ tccutil reset Accessibility com.ubion.haily.mac
 tccutil reset ListenEvent com.ubion.haily.mac
 ```
 
-Then open HAIly and grant 손쉬운 사용 and 입력 모니터링 again. Later builds signed with the same certificate keep those permissions across rebuilds and reinstalls.
+Then open KAILY (`HAIly.app`) and grant 손쉬운 사용 and 입력 모니터링 again. Later builds signed with the same certificate keep those permissions across rebuilds and reinstalls.
 
 The menu footer shows the bundle version from `Info.plist`; v0.3 shows `v0.3 (3)`.

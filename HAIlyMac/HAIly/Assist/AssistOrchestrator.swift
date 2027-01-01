@@ -157,13 +157,13 @@ final class AssistOrchestrator: ObservableObject {
     var menuBarAccessibilityLabel: String {
         switch menuBarStatus {
         case .active:
-            return "HAIly – 활성"
+            return "KAILY – 활성"
         case .paused:
-            return "HAIly – 꺼짐"
+            return "KAILY – 꺼짐"
         case .busy:
-            return "HAIly – 교정 중"
+            return "KAILY – 교정 중"
         case .needsPermission:
-            return "HAIly – 권한 필요"
+            return "KAILY – 권한 필요"
         }
     }
 

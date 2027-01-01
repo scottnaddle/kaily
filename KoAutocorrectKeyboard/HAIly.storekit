@@ -50,13 +50,13 @@
       "id" : "6740000001",
       "localizations" : [
         {
-          "description" : "HAILY Pro 월간 및 연간 구독",
-          "displayName" : "HAILY Pro",
+          "description" : "KAILY Pro 월간 및 연간 구독",
+          "displayName" : "KAILY Pro",
           "locale" : "ko_KR"
         },
         {
-          "description" : "HAILY Pro monthly and yearly subscriptions",
-          "displayName" : "HAILY Pro",
+          "description" : "KAILY Pro monthly and yearly subscriptions",
+          "displayName" : "KAILY Pro",
           "locale" : "en_US"
         }
       ],
@@ -76,13 +76,13 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "HAILY Pro 월간 구독",
-              "displayName" : "HAILY Pro 월간",
+              "description" : "KAILY Pro 월간 구독",
+              "displayName" : "KAILY Pro 월간",
               "locale" : "ko_KR"
             },
             {
-              "description" : "HAILY Pro monthly subscription",
-              "displayName" : "HAILY Pro Monthly",
+              "description" : "KAILY Pro monthly subscription",
+              "displayName" : "KAILY Pro Monthly",
               "locale" : "en_US"
             }
           ],
@@ -106,13 +106,13 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "HAILY Pro 연간 구독",
-              "displayName" : "HAILY Pro 연간",
+              "description" : "KAILY Pro 연간 구독",
+              "displayName" : "KAILY Pro 연간",
               "locale" : "ko_KR"
             },
             {
-              "description" : "HAILY Pro yearly subscription",
-              "displayName" : "HAILY Pro Yearly",
+              "description" : "KAILY Pro yearly subscription",
+              "displayName" : "KAILY Pro Yearly",
               "locale" : "en_US"
             }
           ],

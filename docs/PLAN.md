@@ -4,7 +4,7 @@ I checked the repo first. It has no code yet, and `docs/PLAN.md` and `docs/DESIG
 
 ## 1. Repository and module layout
 ```
-haily/
+kaily/
 ├── project.yml                                  # XcodeGen: app + extension, local SPM pkg
 ├── Packages/HangulKeyboardCore/
 │   ├── Package.swift                            # platforms: iOS 17, macOS 14; dep: Meapri/libhangul-swift → "LibHangul"

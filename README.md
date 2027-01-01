@@ -1,9 +1,9 @@
-# HAILY — AI 키보드 · 자동 교정/번역
+# KAILY — AI 키보드 · 자동 교정/번역
 
-HAILY는 한국어 사용자를 위해 먼저 만든 AI 키보드입니다. 문장을 끝내면 오타, 띄어쓰기, 맞춤법을 문맥에 맞게 고쳐 줍니다. 번역 모드에서는 방금 쓴 문장을 다른 언어로 바꿔 줍니다.
+KAILY는 한국어 사용자를 위해 먼저 만든 AI 키보드입니다. 문장을 끝내면 오타, 띄어쓰기, 맞춤법을 문맥에 맞게 고쳐 줍니다. 번역 모드에서는 방금 쓴 문장을 다른 언어로 바꿔 줍니다.
 
 - **플랫폼**: iOS 키보드 · Android 키보드 · Mac 메뉴 막대 앱
-- **무료 + 내 API 키 사용(BYOK)**: Gemini, OpenAI, Claude 중 하나를 골라 본인 API 키를 넣어 씁니다. HAILY는 무료입니다. API 사용 요금은 각 제공자(Google, OpenAI, Anthropic)의 요금 정책에 따라 본인 계정에 청구됩니다.
+- **무료 + 내 API 키 사용(BYOK)**: Gemini, OpenAI, Claude 중 하나를 골라 본인 API 키를 넣어 씁니다. KAILY는 무료입니다. API 사용 요금은 각 제공자(Google, OpenAI, Anthropic)의 요금 정책에 따라 본인 계정에 청구됩니다.
 - **라이선스**: [MIT](LICENSE)
 - **구독 기능 비활성화(iOS)**: 저장소에 남아 있는 구독(간편 구독) 코드는 `HAILY_SUBSCRIPTIONS` 컴파일 플래그 안에 있으며, 이 플래그는 기본으로 꺼져 있습니다. 기본 빌드에는 결제나 구독이 없고 서버도 필요 없습니다. (Android 앱에는 아직 '간편구독' 선택지가 남아 있습니다.)
 
@@ -114,10 +114,10 @@ cp Secrets.xcconfig.example Secrets.xcconfig
 
 ### 키보드 켜기
 
-1. **설정 > 일반 > 키보드 > 키보드 > 새로운 키보드 추가**에서 HAILY를 선택합니다.
-2. 추가한 HAILY 키보드에서 **전체 접근 허용**을 켭니다. AI 제공자와 통신하고 앱과 키보드가 설정·키를 공유하려면 필요합니다.
-3. 입력칸에서 🌐 키를 길게 눌러 HAILY로 전환합니다.
-4. HAILY 앱에서 AI 제공자를 고르고 API 키를 저장합니다. 앱의 테스트 탭에서 교정 결과를 미리 볼 수 있습니다.
+1. **설정 > 일반 > 키보드 > 키보드 > 새로운 키보드 추가**에서 KAILY를 선택합니다.
+2. 추가한 KAILY 키보드에서 **전체 접근 허용**을 켭니다. AI 제공자와 통신하고 앱과 키보드가 설정·키를 공유하려면 필요합니다.
+3. 입력칸에서 🌐 키를 길게 눌러 KAILY로 전환합니다.
+4. KAILY 앱에서 AI 제공자를 고르고 API 키를 저장합니다. 앱의 테스트 탭에서 교정 결과를 미리 볼 수 있습니다.
 
 ### 문제 해결
 
@@ -152,8 +152,8 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 ### 키보드 켜기
 
-1. HAILY 앱의 **설정 안내** 탭에서 **키보드 설정 열기**를 눌러 HAILY 키보드를 켭니다. 기기 설정에서 '키보드'를 검색해도 됩니다.
-2. **키보드 선택** 버튼이나 입력 중 키보드 전환 버튼으로 HAILY를 고릅니다.
+1. KAILY 앱의 **설정 안내** 탭에서 **키보드 설정 열기**를 눌러 KAILY 키보드를 켭니다. 기기 설정에서 '키보드'를 검색해도 됩니다.
+2. **키보드 선택** 버튼이나 입력 중 키보드 전환 버튼으로 KAILY를 고릅니다.
 3. **AI 설정** 탭에서 제공자(Gemini / OpenAI / Claude)를 고르고 API 키를 저장한 뒤 **연결 테스트**로 확인합니다.
 
 자세한 내용은 [android/README.md](android/README.md)를 참고하세요.
@@ -195,8 +195,8 @@ HAIlyMac/scripts/build_release.sh
 
 다른 앱의 입력칸을 읽고 고치려면 권한 두 가지가 필요합니다.
 
-1. **시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용**에서 HAIly를 켭니다.
-2. **시스템 설정 > 개인정보 보호 및 보안 > 입력 모니터링**에서 HAIly를 켭니다.
+1. **시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용**에서 KAILY(`HAIly.app`)를 켭니다.
+2. **시스템 설정 > 개인정보 보호 및 보안 > 입력 모니터링**에서 KAILY(`HAIly.app`)를 켭니다.
 
 권한이 없으면 메뉴 막대 팝오버에 안내 배너가 뜹니다. 배너에는 각 설정 화면을 여는 버튼과 **다시 확인** 버튼이 있습니다.
 
@@ -232,11 +232,11 @@ tccutil reset ListenEvent com.ubion.haily.mac
 
 ## English
 
-**HAILY: an AI keyboard with auto-correction and translation.** HAILY is an AI keyboard built for Korean first. When you finish a sentence, it fixes typos, spacing, and grammar in context. In translation mode, it translates the sentence you just typed.
+**KAILY: an AI keyboard with auto-correction and translation.** KAILY is an AI keyboard built for Korean first. When you finish a sentence, it fixes typos, spacing, and grammar in context. In translation mode, it translates the sentence you just typed.
 
 - **Platforms**: iOS keyboard, Android keyboard, Mac menu bar app.
-- **Free, bring your own API key**: choose Gemini, OpenAI, or Claude and enter your own key. HAILY is free; each provider bills API usage to your account at its own rates. Get keys at https://aistudio.google.com/apikey, https://platform.openai.com/api-keys, or https://console.anthropic.com/settings/keys.
-- **Privacy**: keys stay on your device (Keychain on iOS/macOS, Android Keystore on Android). Text you ask HAILY to correct or translate is sent to the provider you chose.
+- **Free, bring your own API key**: choose Gemini, OpenAI, or Claude and enter your own key. KAILY is free; each provider bills API usage to your account at its own rates. Get keys at https://aistudio.google.com/apikey, https://platform.openai.com/api-keys, or https://console.anthropic.com/settings/keys.
+- **Privacy**: keys stay on your device (Keychain on iOS/macOS, Android Keystore on Android). Text you ask KAILY to correct or translate is sent to the provider you chose.
 - **Subscriptions disabled (iOS)**: the leftover managed-subscription code is behind the `HAILY_SUBSCRIPTIONS` compile flag, which is off by default. Default builds have no payments or subscriptions and need no server. (The Android app still shows the "간편구독" option.)
 
 ### Build
@@ -244,7 +244,7 @@ tccutil reset ListenEvent com.ubion.haily.mac
 | Platform | Commands | Notes |
 | --- | --- | --- |
 | iOS | `xcodegen generate`, then open `KoAutocorrectKeyboard.xcodeproj` | Set your bundle IDs, `APP_GROUP_ID`, and team in `project.yml`. Add the keyboard in Settings > General > Keyboard > Keyboards and turn on **Allow Full Access**. |
-| Android | `cd android && ./gradlew testDebugUnitTest assembleDebug` | Needs JDK 17+ and Android SDK 35. Install with `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`, then enable HAILY from the companion app. |
+| Android | `cd android && ./gradlew testDebugUnitTest assembleDebug` | Needs JDK 17+ and Android SDK 35. Install with `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`, then enable KAILY from the companion app. |
 | macOS | `cd HAIlyMac && xcodegen generate && open HAIlyMac.xcodeproj` | Needs macOS 14+. Grant Accessibility and Input Monitoring in System Settings > Privacy & Security. Default hotkeys: `⌃⌥Space` to correct, `⌃⌥Z` to undo. |
 
 Core tests: `swift test --package-path Packages/HangulKeyboardCore` and `swift test --package-path Packages/HAIlyMacCore`.

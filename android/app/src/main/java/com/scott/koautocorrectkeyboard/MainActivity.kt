@@ -579,7 +579,7 @@ class MainActivity : AppCompatActivity() {
         }
         content.addView(title)
 
-        val subtitle = bodyText("HAIly 한글 교정 키보드를 Android에 추가하는 방법입니다.")
+        val subtitle = bodyText("KAILY 한글 교정 키보드를 Android에 추가하는 방법입니다.")
         content.addView(
             subtitle,
             LinearLayout.LayoutParams(
@@ -589,8 +589,8 @@ class MainActivity : AppCompatActivity() {
         )
 
         val steps = listOf(
-            "키보드 설정 열기" to "설정에서 '키보드'를 검색하거나 설정 > 일반 > 키보드 목록 및 기본값에서 'HAIly'를 활성화합니다.",
-            "키보드 선택" to "입력할 때 키보드 전환 버튼을 눌러 'HAIly'를 선택합니다.",
+            "키보드 설정 열기" to "설정에서 '키보드'를 검색하거나 설정 > 일반 > 키보드 목록 및 기본값에서 'KAILY'를 활성화합니다.",
+            "키보드 선택" to "입력할 때 키보드 전환 버튼을 눌러 'KAILY'를 선택합니다.",
             "AI 설정" to "AI 설정 탭에서 Gemini, OpenAI, Claude API 키 또는 간편구독을 설정합니다.",
             "사용" to "문장 끝에 . ? ! 또는 엔터를 입력하면 자동으로 교정(또는 번역)됩니다. 키보드 상단의 ✨ AI를 탭하면 바로 교정, 길게 누르면 AI 편집기가 열립니다."
         )
@@ -1332,7 +1332,7 @@ class MainActivity : AppCompatActivity() {
         }
         content.addView(title)
         content.addView(
-            bodyText("아래 입력창에서 HAIly 키보드로 문장을 입력하고 문장 끝에 . 을 입력해 보세요."),
+            bodyText("아래 입력창에서 KAILY 키보드로 문장을 입력하고 문장 끝에 . 을 입력해 보세요."),
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT

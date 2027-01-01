@@ -112,7 +112,7 @@ public enum CorrectionProvider: String, CaseIterable, Codable, Sendable {
         case .claude:
             return "Anthropic Claude"
         case .managedProxy:
-            return "HAILY 서버"
+            return "KAILY 서버"
         case .appleIntelligence:
             return "Apple Intelligence(온디바이스)"
         }

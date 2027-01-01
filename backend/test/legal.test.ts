@@ -66,7 +66,7 @@ describe("public HTML pages", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toContain("text/html");
     const body = await response.text();
-    expect(body).toContain("HAILY 지원");
+    expect(body).toContain("KAILY 지원");
     expect(body).toContain("scott@naddle.net");
     expect(body).toContain("https://aistudio.google.com/apikey");
     expect(body).toContain("https://platform.openai.com/api-keys");

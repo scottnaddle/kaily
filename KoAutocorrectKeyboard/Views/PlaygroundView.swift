@@ -118,7 +118,7 @@ struct PlaygroundView: View {
             Text("현재 교정 엔진: \(activeProvider.displayName)")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
-            Text("'HAILY' 키보드로 전환 후 문장 끝에 . 을 입력하세요")
+            Text("'KAILY' 키보드로 전환 후 문장 끝에 . 을 입력하세요")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

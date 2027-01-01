@@ -10,11 +10,11 @@ struct SetupGuideView: View {
         ),
         (
             "새로운 키보드 추가",
-            "새로운 키보드 추가 > 'HAILY'를 선택합니다."
+            "새로운 키보드 추가 > 'KAILY'를 선택합니다."
         ),
         (
             "전체 접근 허용 및 키보드 선택",
-            "전체 접근 허용을 켜고, 입력할 때 🌐 키를 길게 눌러 'HAILY' 키보드를 선택합니다."
+            "전체 접근 허용을 켜고, 입력할 때 🌐 키를 길게 눌러 'KAILY' 키보드를 선택합니다."
         )
     ]
 
@@ -25,7 +25,7 @@ struct SetupGuideView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("키보드 설정 가이드")
                             .font(.title2.weight(.bold))
-                        Text("HAILY 키보드를 iPhone에 추가하는 방법입니다.")
+                        Text("KAILY 키보드를 iPhone에 추가하는 방법입니다.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

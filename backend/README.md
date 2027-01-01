@@ -1,6 +1,6 @@
 # ko-autocorrect-proxy
 
-Cloudflare Workers security proxy for HAIly (`KoAutocorrectKeyboard`). It verifies
+Cloudflare Workers security proxy for KAILY (`KoAutocorrectKeyboard`). It verifies
 legacy beta tokens, static proxy tokens, RevenueCat tokens, and HMAC-SHA256 JWT
 session tokens; enforces plan-aware fair-use quota in Cloudflare KV; filters
 trivial replies; and calls Gemini 3.5 Flash-Lite (or Anthropic as a selectable
@@ -8,7 +8,7 @@ fallback) with a server-side key. User text is never logged.
 
 ## Pricing and quota
 
-> Not used by default app builds: HAILY is free and BYOK, and the client subscription code is behind the disabled `HAILY_SUBSCRIPTIONS` flag (iOS). This Worker is kept for self-hosters and reference.
+> Not used by default app builds: KAILY is free and BYOK, and the client subscription code is behind the disabled `HAILY_SUBSCRIPTIONS` flag (iOS). This Worker is kept for self-hosters and reference.
 
 - Free: on-device Apple Intelligence + BYOK.
 - Managed Subscription (`간편구독`):

@@ -361,7 +361,7 @@ final class AIReadinessTests: XCTestCase {
         let bullets = AIConsentCopy.bullets(selected: .gemini).joined(separator: "\n")
         XCTAssertTrue(bullets.contains("Google Gemini"))
         XCTAssertTrue(bullets.contains("심사용 데모 코드"))
-        XCTAssertTrue(bullets.contains("HAILY 서버"))
+        XCTAssertTrue(bullets.contains("KAILY 서버"))
         XCTAssertTrue(bullets.contains("OpenAI"))
         XCTAssertTrue(bullets.contains("Anthropic Claude"))
     }
